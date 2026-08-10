@@ -116,7 +116,10 @@ async function uploadImage(image: Blob, comic: XKCDResponseData) {
     const token = import.meta.env.XKCD_BOT_MASTODON_TOKEN;
     const formData = new FormData();
     formData.append('file', image);
-    formData.append('description', comic.alt);
+    formData.append(
+        'description',
+        `Alt text will be added shortly by a human reviewer. Thanks for your patience!\n\nHidden text: "${comic.alt}"`
+    );
     const response = await fetch('https://mastodon.com.br/api/v2/media', {
         headers: { Authorization: `Bearer ${token}` },
         method: 'POST',
