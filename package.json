@@ -4,7 +4,7 @@
   "author": "Claus Wahlers",
   "version": "0.1.0",
   "engines": {
-    "node": "^22"
+    "node": "^24.16.0"
   },
   "type": "module",
   "scripts": {
@@ -25,30 +25,29 @@
     "stylelint-fix": "stylelint --fix \"**/*.css\""
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.6-beta.1",
-    "@astrojs/mdx": "^5.0.0-beta.1",
-    "@astrojs/node": "^10.0.0-beta.0",
-    "@astrojs/rss": "^4.0.15-beta.1",
-    "@astrojs/sitemap": "^3.6.1-beta.2",
-    "@astrojs/vercel": "^10.0.0-beta.0",
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/mdx": "^8.1.1",
+    "@astrojs/node": "^11.1.9",
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/vercel": "^11.0.16",
     "@madeinhaus/utils": "^2.2.0",
-    "astro": "^6.0.0-beta.1",
-    "typescript": "^5.9.3"
+    "astro": "^7.4.2",
+    "typescript": "^6.0.3"
   },
   "devDependencies": {
-    "@madeinhaus/prettier-config": "^1.2.1",
-    "@typescript-eslint/eslint-plugin": "^8.53.0",
-    "@typescript-eslint/parser": "^8.53.0",
-    "chalk": "^5.6.2",
-    "eslint": "^9.39.2",
-    "eslint-plugin-astro": "^1.5.0",
-    "eslint-plugin-jsx-a11y": "^6.10.2",
-    "figlet": "^1.9.4",
-    "inquirer": "^13.2.0",
-    "prettier": "^3.6.1",
-    "prettier-plugin-astro": "^0.14.1",
+    "@madeinhaus/prettier-config": "^2.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.72.1",
+    "@typescript-eslint/parser": "^8.72.1",
+    "eslint": "^10.13.0",
+    "eslint-plugin-astro": "^3.2.1",
+    "eslint-plugin-jsx-a11y-x": "^0.2.0",
+    "figlet": "^1.12.0",
+    "inquirer": "^14.2.5",
+    "prettier": "^3.9.10",
+    "prettier-plugin-astro": "^1.1.2",
     "shelljs": "^0.10.0",
-    "stylelint": "^17.0.0",
+    "stylelint": "^17.16.0",
     "stylelint-config-standard": "^40.0.0",
     "stylelint-css-modules": "^1.2.2"
   }

@@ -1,5 +1,5 @@
 import inquirer from 'inquirer';
-import chalk from 'chalk';
+import { styleText } from 'util';
 import figlet from 'figlet';
 import sh from 'shelljs';
 import path from 'path';
@@ -57,7 +57,7 @@ const uiComponentScaffold = async () => {
     astro.to(path.resolve(dir, `${name}.astro`));
     css.to(path.resolve(dir, `${name}.module.css`));
 
-    const check = chalk.green.bold('✓');
+    const check = styleText(['green', 'bold'], '✓');
     console.log('\nFiles written:');
     console.log(`- src/components/ui/${name}/${name}.astro ${check}`);
     console.log(`- src/components/ui/${name}/${name}.module.css ${check}\n`);
@@ -65,7 +65,7 @@ const uiComponentScaffold = async () => {
 
 const pageComponentScaffold = async () => {
     const routeExamples = ['index', 'about', 'books/[id]', 'blog/[...rest]'];
-    const routeExamplesText = routeExamples.map(r => chalk.green(r)).join(', ');
+    const routeExamplesText = routeExamples.map(r => styleText('green', r)).join(', ');
     const { route, name } = await inquirer.prompt([
         {
             type: 'input',
@@ -129,7 +129,7 @@ const pageComponentScaffold = async () => {
     astro.to(path.resolve(compDir, `${name}.astro`));
     css.to(path.resolve(compDir, `${name}.module.css`));
 
-    const check = chalk.green.bold('✓');
+    const check = styleText(['green', 'bold'], '✓');
     console.log('\nFiles written:');
     console.log(`- src/pages/${routeFile} ${check}`);
     console.log(`- src/components/pages/${name}/${name}.astro ${check}`);
@@ -138,7 +138,8 @@ const pageComponentScaffold = async () => {
 
 const run = async () => {
     console.log(
-        chalk.yellow(
+        styleText(
+            'yellow',
             figlet.textSync('HAUS', {
                 font: 'Elite',
                 horizontalLayout: 'default',
@@ -146,11 +147,11 @@ const run = async () => {
             })
         )
     );
-    console.log(chalk.yellow.bold('  Component Scaffolder\n'));
+    console.log(styleText(['yellow', 'bold'], '  Component Scaffolder\n'));
 
     const { type } = await inquirer.prompt([
         {
-            type: 'list',
+            type: 'select',
             name: 'type',
             message: 'Type:',
             choices: ['ui', 'page'],

@@ -8,15 +8,13 @@ const blogPosts = await getCollection('blog');
 
 <Layout>
     <ul>
-        {
-            blogPosts.map(({ id, data }) => (
-                <li>
-                    <a href={`/blog/${id}`}>{data.title}</a>
-                    <time datetime={data.publishDate.toISOString()}>
-                        {data.publishDate.toDateString()}
-                    </time>
-                </li>
-            ))
-        }
+        {blogPosts.map(({ id, data }) => (
+            <li>
+                <a href={`/blog/${id}`}>{data.title}</a>
+                <time datetime={data.publishDate.toISOString()}>
+                    {data.publishDate.toDateString()}
+                </time>
+            </li>
+        ))}
     </ul>
 </Layout>
