@@ -1,10 +1,6 @@
 ---
 // Global CSS
 import '@/styles/global/reset.css';
-import '@/styles/global/grid.css';
-import '@/styles/global/colors.css';
-import '@/styles/global/animations.css';
-import '@/styles/global/misc.css';
 import '@/styles/global/theme.css';
 import '@/styles/global/typography.css';
 
@@ -17,6 +13,9 @@ interface Props {
 }
 
 const { title = 'Claus Wahlers' } = Astro.props;
+
+const rssUrl = new URL('rss.xml', Astro.site);
+const sitemapUrl = new URL('sitemap-index.xml', Astro.site);
 ---
 
 <html lang="en">
@@ -26,17 +25,9 @@ const { title = 'Claus Wahlers' } = Astro.props;
         <meta name="title" content={title} />
         <meta name="description" content="Claus Wahlers" />
         <meta name="generator" content={Astro.generator} />
-        <link
-            rel="alternate"
-            type="application/rss+xml"
-            title="wa.hle.rs"
-            href={`${Astro.site}/rss.xml`}
-        />
-        <link rel="sitemap" href="/sitemap-index.xml" />
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <link rel="manifest" href="/manifest.webmanifest" />
+        <link rel="alternate" type="application/rss+xml" title="wa.hle.rs" href={rssUrl} />
+        <link rel="sitemap" href={sitemapUrl} />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <title>{title}</title>
         <Font cssVariable="--font-hel" preload />
         <ThemeInit />

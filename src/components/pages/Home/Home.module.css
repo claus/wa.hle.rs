@@ -1,14 +1,8 @@
 .root {
-    padding: 3rem 0;
+    padding: 2.4rem 3rem;
 }
 
 .section {
-    grid-column: 1 / -1;
-
-    &:not(:first-of-type) {
-        margin-top: 3rem;
-    }
-
     h1,
     h2 {
         font-family: var(--font-hel);
@@ -17,7 +11,7 @@
     }
 
     h1 {
-        font-size: 4.8rem;
+        font-size: 4rem;
     }
 
     h2 {
@@ -26,6 +20,10 @@
 }
 
 @media (width >= 768px) {
+    .root {
+        padding: 3rem 4.5rem;
+    }
+
     .section {
         h1 {
             font-size: 6.4rem;
