@@ -32,6 +32,7 @@
     "@astrojs/sitemap": "^3.7.4",
     "@astrojs/vercel": "^11.0.16",
     "@madeinhaus/utils": "^2.2.0",
+    "@ruffle-rs/ruffle": "0.8.0",
     "astro": "^7.4.2",
     "typescript": "^6.0.3"
   },

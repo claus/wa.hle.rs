@@ -3,6 +3,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
 import node from '@astrojs/node';
+import ruffleSelfhosted from './scripts/ruffle-integration.mjs';
 
 const isNodeAdapter = process.argv.includes('--node');
 const adapter = isNodeAdapter ? node({ mode: 'standalone' }) : vercel();
@@ -11,7 +12,7 @@ const adapter = isNodeAdapter ? node({ mode: 'standalone' }) : vercel();
 export default defineConfig({
     site: 'https://wa.hle.rs',
     devToolbar: { enabled: false },
-    integrations: [sitemap(), mdx()],
+    integrations: [sitemap(), mdx(), ruffleSelfhosted()],
     output: 'static',
     adapter,
     fonts: [

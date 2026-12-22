@@ -1,0 +1,42 @@
+<roms>
+	<rom>
+		<type>PRG</type>
+		<name>Galaga</name>
+		<filename>GALAGA.PRG</filename>
+	</rom>
+	<rom>
+		<type>PRG</type>
+		<name>Galaga Color</name>
+		<filename>COLOURGALAGA.PRG</filename>
+	</rom>
+	<rom>
+		<type>PRG</type>
+		<name>Elite</name>
+		<filename>ELITE.PRG</filename>
+	</rom>
+	<rom>
+		<type>PXX</type>
+		<name>Hacker</name>
+		<filename>HACKER.P00</filename>
+	</rom>
+	<rom>
+		<type>PRG</type>
+		<name>Matrix</name>
+		<filename>MATRIX.PRG</filename>
+	</rom>
+	<rom>
+		<type>PRG</type>
+		<name>Hellgate</name>
+		<filename>HELLGATE.PRG</filename>
+	</rom>
+	<rom>
+		<type>PRG</type>
+		<name>Rally Speedway II</name>
+		<filename>RALLYSPEEDWAYII.PRG</filename>
+	</rom>
+	<rom>
+		<type>PRG</type>
+		<name>Voidrunner</name>
+		<filename>VOIDRUNNER.PRG</filename>
+	</rom>
+</roms>

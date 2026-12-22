@@ -1,0 +1,130 @@
+---
+import styles from './FC64App.module.css';
+
+interface Props {
+    className?: string;
+    src?: string;
+}
+
+const { className, src = '/assets/fc64/FC64App.swf' } = Astro.props;
+---
+
+<fc64-app data-src={src}>
+    <div class:list={[styles.root, className]}></div>
+</fc64-app>
+
+<script>
+    interface RuffleLoadOptions {
+        url: string;
+        base?: string;
+        autoplay?: 'on' | 'off';
+        unmuteOverlay?: 'visible' | 'hidden';
+        letterbox?: 'on' | 'off' | 'fullscreen';
+        scale?: 'showAll' | 'noScale' | 'exactFit' | 'noBorder';
+        forceScale?: boolean;
+        allowScriptAccess?: boolean;
+        splashScreen?: boolean;
+    }
+
+    interface RufflePlayerElement extends HTMLElement {
+        ruffle(): { load(options: RuffleLoadOptions): Promise<void> };
+    }
+
+    interface RuffleAPI {
+        createPlayer(): RufflePlayerElement;
+    }
+
+    declare global {
+        interface Window {
+            RufflePlayer?: {
+                config?: Record<string, unknown>;
+                newest?: () => RuffleAPI;
+            };
+        }
+    }
+
+    let rufflePromise: Promise<RuffleAPI> | null = null;
+
+    function loadRuffle(): Promise<RuffleAPI> {
+        if (!rufflePromise) {
+            rufflePromise = new Promise<RuffleAPI>((resolve, reject) => {
+                window.RufflePlayer = window.RufflePlayer ?? {};
+                window.RufflePlayer.config = {
+                    ...window.RufflePlayer.config,
+                    publicPath: '/assets/ruffle/',
+                    polyfills: false,
+                };
+                const script = document.createElement('script');
+                script.src = '/assets/ruffle/ruffle.js';
+                script.addEventListener('load', () => {
+                    const api = window.RufflePlayer?.newest?.();
+                    if (api) {
+                        resolve(api);
+                    } else {
+                        rufflePromise = null;
+                        reject(new Error('Ruffle failed to initialize.'));
+                    }
+                });
+                script.addEventListener('error', () => {
+                    rufflePromise = null;
+                    reject(new Error('Failed to load /assets/ruffle/ruffle.js'));
+                });
+                document.head.append(script);
+            });
+        }
+        return rufflePromise;
+    }
+
+    class FC64App extends HTMLElement {
+        #player: RufflePlayerElement | null = null;
+        #generation = 0;
+
+        connectedCallback() {
+            if (this.#player) {
+                return;
+            }
+            void this.start(++this.#generation);
+        }
+
+        disconnectedCallback() {
+            this.#generation++;
+            this.#player?.remove();
+            this.#player = null;
+        }
+
+        private async start(generation: number) {
+            const root = this.querySelector('div');
+            try {
+                const ruffle = await loadRuffle();
+                if (!this.isConnected || generation !== this.#generation || this.#player) {
+                    return;
+                }
+                const src = this.dataset.src!;
+                const player = ruffle.createPlayer();
+                player.setAttribute('aria-label', 'FC64 Commodore 64 emulator');
+                root?.append(player);
+                this.#player = player;
+                await player.ruffle().load({
+                    url: src,
+                    base: new URL('.', new URL(src, location.href)).href,
+                    autoplay: 'on',
+                    unmuteOverlay: 'hidden',
+                    letterbox: 'on',
+                    scale: 'showAll',
+                    forceScale: true,
+                    allowScriptAccess: false,
+                    splashScreen: false,
+                });
+            } catch (error) {
+                console.error(error);
+                if (this.isConnected && generation === this.#generation && root) {
+                    root.textContent = 'Failed to load the emulator.';
+                }
+            }
+        }
+    }
+
+    if (!customElements.get('fc64-app')) {
+        customElements.define('fc64-app', FC64App);
+    }
+</script>
