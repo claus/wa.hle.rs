@@ -1,9 +1,18 @@
 .root {
+    display: block;
     aspect-ratio: 800 / 404;
     width: 100%;
+    margin-block-start: 2.4rem;
     max-width: 800px;
-    background: #000;
 
+    background: var(--surface-color-1);
+
+    .container {
+        display: grid;
+        place-items: center;
+    }
+
+    :where(.container),
     :global(ruffle-player) {
         display: block;
         width: 100%;

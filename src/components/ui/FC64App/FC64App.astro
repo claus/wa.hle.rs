@@ -9,8 +9,8 @@ interface Props {
 const { className, src = '/assets/fc64/FC64App.swf' } = Astro.props;
 ---
 
-<fc64-app data-src={src}>
-    <div class:list={[styles.root, className]}></div>
+<fc64-app data-src={src} class={styles.root}>
+    <div class:list={[styles.container, className]}></div>
 </fc64-app>
 
 <script>
@@ -79,7 +79,10 @@ const { className, src = '/assets/fc64/FC64App.swf' } = Astro.props;
         #player: RufflePlayerElement | null = null;
         #generation = 0;
 
+        protected container: HTMLDivElement | null = null;
+
         connectedCallback() {
+            this.container = this.querySelector('div');
             if (this.#player) {
                 return;
             }
@@ -118,7 +121,10 @@ const { className, src = '/assets/fc64/FC64App.swf' } = Astro.props;
             } catch (error) {
                 console.error(error);
                 if (this.isConnected && generation === this.#generation && root) {
-                    root.textContent = 'Failed to load the emulator.';
+                    root.textContent =
+                        'Failed to load the emulator. Error message: "' +
+                        (error as Error).message +
+                        '"';
                 }
             }
         }
