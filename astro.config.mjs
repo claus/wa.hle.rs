@@ -1,3 +1,5 @@
+import path from 'node:path';
+import crypto from 'node:crypto';
 import { defineConfig, fontProviders } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
@@ -15,6 +17,23 @@ export default defineConfig({
     integrations: [sitemap(), mdx(), ruffleSelfhosted()],
     output: 'static',
     adapter,
+    vite: {
+        css: {
+            modules: {
+                generateScopedName: (name, filename, css) => {
+                    const file = filename.split('?')[0];
+                    const component = path
+                        .basename(file)
+                        .replace(/(\.module)?\.css$/, '')
+                        .replace(/[^a-zA-Z0-9_-]/g, '_');
+                    const i = css.indexOf(`.${name}`);
+                    const lineNumber = i !== -1 ? css.slice(0, i).split(/[\r\n]/).length : 1;
+                    const hash = crypto.createHash('md5').update(css).digest('hex').slice(0, 5);
+                    return `_${component}_${name}_${hash}_${lineNumber}`;
+                },
+            },
+        },
+    },
     fonts: [
         {
             provider: fontProviders.local(),
