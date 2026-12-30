@@ -36,5 +36,6 @@ const sitemapUrl = new URL('sitemap-index.xml', Astro.site);
         <main class:list={[styles.main, 'body']}>
             <slot />
         </main>
+        <script is:inline defer src="https://neatstats.net/view.js"></script>
     </body>
 </html>
